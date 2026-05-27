@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <img src="assets/Icon-extesion.png" alt="logo" class="header-logo">
+    <div class="header-text">
+      <span class="header-title">FocusBlock</span>
+      <span class="header-sub" data-i18n="headerSub">Bloqueador de Distrações</span>
+    </div>
+    <button id="themeToggle" class="theme-btn" title="Modo escuro">🌙</button>
+  </header>
+
+  <div class="lang-bar">
+    <span class="lang-label">🌐</span>
+    <button class="lang-btn lang-active" data-lang="pt">🇧🇷 PT</button>
+    <button class="lang-btn" data-lang="en">🇺🇸 EN</button>
+    <button class="lang-btn" data-lang="es">🇪🇸 ES</button>
+  </div>
+
+  <div id="lockScreen" style="display:none;">
+    <div class="card lock-card">
+      <div class="lock-icon">🔒</div>
+      <p class="lock-msg" data-i18n="lockMsg">Protegido por senha</p>
+      <p class="lock-hint" data-i18n="lockHint">Digite sua senha para acessar as configurações</p>
+      <input type="password" id="unlockInput" class="input" data-i18n-ph="unlockPlaceholder" placeholder="Digite sua senha">
+      <button id="unlockBtn" class="btn btn-primary btn-block" data-i18n="unlockBtn">Desbloquear</button>
+      <p id="lockFeedback" class="feedback"></p>
+    </div>
+  </div>
+
+  <div id="mainContent" style="display:none;">
+
+    <div class="card">
+      <div class="card-header">
+        <span class="card-title" data-i18n="statusTitle">⚡ Status</span>
+        <label class="toggle">
+          <input type="checkbox" id="enabled">
+          <span class="toggle-slider"></span>
+        </label>
+      </div>
+      <p class="card-desc" id="statusLabel">Bloqueador desativado</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row" data-i18n="timeTitle">🕐 Horário de bloqueio</div>
+      <div class="time-row">
+        <div class="time-field">
+          <label class="input-label" data-i18n="labelStart">Início</label>
+          <input type="time" id="start" class="input">
+        </div>
+        <div class="time-divider">→</div>
+        <div class="time-field">
+          <label class="input-label" data-i18n="labelEnd">Fim</label>
+          <input type="time" id="end" class="input">
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title-row" data-i18n="sitesTitle">🌐 Sites bloqueados</div>
+      <div class="add-row">
+        <input type="text" id="siteInput" class="input add-input" data-i18n-ph="siteInputPlaceholder" placeholder="ex: instagram.com">
+        <button id="addSite" class="btn btn-green" data-i18n="addSiteBtn">+ Adicionar</button>
+      </div>
+      <p id="feedback" class="feedback"></p>
+      <ul id="siteList"></ul>
+    </div>
+
+    <button id="save" class="btn btn-primary btn-block" data-i18n="saveBtn">💾 Salvar configurações</button>
+
+    <button id="statsBtn" class="btn btn-stats btn-block" data-i18n="statsBtn">📊 Ver estatísticas</button>
+
+    <div class="card" id="setPasswordSection">
+      <div class="card-title-row" data-i18n="setPwTitle">🔑 Definir senha de proteção</div>
+      <p class="card-desc" data-i18n="setPwDesc">Proteja as configurações com uma senha.</p>
+      <input type="password" id="newPassword" class="input" data-i18n-ph="newPwPlaceholder" placeholder="Nova senha">
+      <input type="password" id="confirmPassword" class="input" style="margin-top:8px" data-i18n-ph="confirmPwPlaceholder" placeholder="Confirmar senha">
+      <button id="setPasswordBtn" class="btn btn-primary btn-block" data-i18n="setPwBtn">Definir senha</button>
+      <p id="passwordFeedback" class="feedback"></p>
+    </div>
+
+    <div class="card" id="changePasswordSection" style="display:none;">
+      <div class="card-title-row" data-i18n="changePwTitle">🔑 Gerenciar senha</div>
+      <input type="password" id="newPassword2" class="input" data-i18n-ph="newPw2Placeholder" placeholder="Nova senha">
+      <input type="password" id="confirmPassword2" class="input" style="margin-top:8px" data-i18n-ph="confirmPw2Placeholder" placeholder="Confirmar nova senha">
+      <button id="changePasswordBtn" class="btn btn-primary btn-block" data-i18n="changePwBtn">Alterar senha</button>
+      <button id="removePasswordBtn" class="btn btn-danger btn-block" data-i18n="removePwBtn">Remover senha</button>
+      <p id="passwordFeedback2" class="feedback"></p>
+    </div>
+
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

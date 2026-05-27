@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Bloqueador de Distrações",
+  "version": "2.1",
+  "description": "Controle inteligente de foco",
+  "permissions": ["storage", "tabs", "webNavigation"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "assets/Icon-extesion.png",
+      "48": "assets/Icon-extesion.png",
+      "128": "assets/Icon-extesion.png"
+    }
+  },
+  "icons": {
+    "16": "assets/Icon-extesion.png",
+    "48": "assets/Icon-extesion.png",
+    "128": "assets/Icon-extesion.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "stats.html", "stats.js", "assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

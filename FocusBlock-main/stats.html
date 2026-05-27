@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>FocusBlock — Estatísticas</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f0f4f8;
+      color: #1a2332;
+      min-height: 100vh;
+      padding: 32px 16px 48px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.dark {
+      background: #0f1923;
+      color: #e2eaf3;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    header img {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(21,101,192,0.3);
+    }
+
+    .header-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+    }
+
+    .header-sub {
+      font-size: 13px;
+      color: #7a8fa6;
+      margin-top: 2px;
+    }
+
+    body.dark .header-sub { color: #5a7fa0; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      border: 1px solid #dce8f7;
+      box-shadow: 0 2px 8px rgba(21,101,192,0.08);
+    }
+
+    body.dark .summary-card {
+      background: #1a2637;
+      border-color: #2a3d56;
+    }
+
+    .summary-icon { font-size: 28px; margin-bottom: 8px; }
+
+    .summary-value {
+      font-size: 28px;
+      font-weight: 800;
+      color: #1565C0;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    body.dark .summary-value { color: #64b5f6; }
+
+    .summary-label {
+      font-size: 11px;
+      color: #7a8fa6;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    body.dark .summary-label { color: #5a7fa0; }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #1565C0;
+      margin-bottom: 12px;
+    }
+
+    body.dark .section-title { color: #64b5f6; }
+
+    .sites-card {
+      background: white;
+      border-radius: 14px;
+      padding: 20px;
+      border: 1px solid #dce8f7;
+      box-shadow: 0 2px 8px rgba(21,101,192,0.08);
+      margin-bottom: 16px;
+    }
+
+    body.dark .sites-card {
+      background: #1a2637;
+      border-color: #2a3d56;
+    }
+
+    .site-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f0f4f8;
+    }
+
+    body.dark .site-row { border-color: #2a3d56; }
+    .site-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .site-row:first-child { padding-top: 0; }
+
+    .site-name {
+      font-size: 13px;
+      font-weight: 600;
+      flex: 1;
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .site-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1565C0;
+      white-space: nowrap;
+    }
+
+    body.dark .site-count { color: #64b5f6; }
+
+    .bar-wrap {
+      width: 120px;
+      height: 8px;
+      background: #e8f0fa;
+      border-radius: 4px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    body.dark .bar-wrap { background: #0f1923; }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #1565C0, #43A047);
+      transition: width 0.6s ease;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: #7a8fa6;
+    }
+
+    body.dark .empty-state { color: #5a7fa0; }
+
+    .empty-icon { font-size: 48px; margin-bottom: 12px; }
+
+    .empty-msg { font-size: 14px; line-height: 1.5; }
+
+    .reset-row {
+      text-align: right;
+    }
+
+    .btn-reset {
+      background: none;
+      border: 1.5px solid #d0dcea;
+      border-radius: 8px;
+      color: #7a8fa6;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 16px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-reset:hover {
+      border-color: #e53935;
+      color: #e53935;
+    }
+
+    body.dark .btn-reset {
+      border-color: #2a3d56;
+      color: #5a7fa0;
+    }
+
+    body.dark .btn-reset:hover {
+      border-color: #e53935;
+      color: #e53935;
+    }
+
+    .time-value { color: #43A047; }
+    body.dark .time-value { color: #66bb6a; }
+
+    @media (max-width: 420px) {
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+      .bar-wrap { width: 80px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <img src="assets/Icon-extesion.png" alt="FocusBlock">
+      <div>
+        <div class="header-title">FocusBlock</div>
+        <div class="header-sub" id="pageSubtitle">Estatísticas de foco</div>
+      </div>
+    </header>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-icon">🛡️</div>
+        <div class="summary-value" id="totalBlocks">0</div>
+        <div class="summary-label" id="labelTotalBlocks">Bloqueios</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">⏱️</div>
+        <div class="summary-value time-value" id="timeSaved">0m</div>
+        <div class="summary-label" id="labelTimeSaved">Tempo economizado</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-icon">🌐</div>
+        <div class="summary-value" id="totalSites">0</div>
+        <div class="summary-label" id="labelTotalSites">Sites distintos</div>
+      </div>
+    </div>
+
+    <div class="sites-card">
+      <div class="section-title" id="sectionTitle">Sites bloqueados com mais frequência</div>
+      <div id="sitesList"></div>
+    </div>
+
+    <div class="reset-row">
+      <button class="btn-reset" id="resetBtn">🗑 Zerar estatísticas</button>
+    </div>
+  </div>
+
+  <script src="stats.js"></script>
+</body>
+</html>
